@@ -1,0 +1,7 @@
+PRAGMA foreign_keys = ON;
+CREATE TABLE IF NOT EXISTS users(id INTEGER PRIMARY KEY, name TEXT NOT NULL, username TEXT NOT NULL UNIQUE, password_hash TEXT NOT NULL, salt TEXT NOT NULL, role TEXT NOT NULL CHECK(role IN ('admin','mesero')));
+CREATE TABLE IF NOT EXISTS dishes(id INTEGER PRIMARY KEY, name TEXT NOT NULL UNIQUE, category TEXT NOT NULL, price_cents INTEGER NOT NULL CHECK(price_cents>0), available INTEGER NOT NULL DEFAULT 1 CHECK(available IN (0,1)));
+CREATE TABLE IF NOT EXISTS orders(id INTEGER PRIMARY KEY, table_number INTEGER NOT NULL CHECK(table_number BETWEEN 1 AND 20), status TEXT NOT NULL DEFAULT 'Pendiente' CHECK(status IN ('Pendiente','En preparación','Listo','Entregado')), created_by INTEGER NOT NULL REFERENCES users(id), created_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ','now')));
+CREATE TABLE IF NOT EXISTS order_items(id INTEGER PRIMARY KEY, order_id INTEGER NOT NULL REFERENCES orders(id), dish_id INTEGER NOT NULL REFERENCES dishes(id), quantity INTEGER NOT NULL CHECK(quantity BETWEEN 1 AND 20), unit_price_cents INTEGER NOT NULL CHECK(unit_price_cents>0));
+CREATE TABLE IF NOT EXISTS order_events(id INTEGER PRIMARY KEY, order_id INTEGER NOT NULL REFERENCES orders(id), status TEXT NOT NULL, actor_id INTEGER NOT NULL REFERENCES users(id), created_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ','now')));
+CREATE INDEX IF NOT EXISTS idx_orders_status ON orders(status);
