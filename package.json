@@ -1,1 +1,14 @@
-{"name":"sazon-criolla-agil","version":"1.0.0","private":true,"type":"module","engines":{"node":">=24"},"scripts":{"start":"node server.mjs","test":"node --test test.mjs"}}
+{
+  "name": "sazon-criolla-agil",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node --test test.mjs",
+    "demo": "node seed-demo.mjs"
+  }
+}

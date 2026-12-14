@@ -55,3 +55,5 @@ Las capturas documentan una ejecución real del prototipo con datos ficticios de
 `server.mjs`: API y autenticación. `schema.sql`: cinco tablas y restricciones SQL. `public/`: interfaz web. `test.mjs`: prueba de integración. `docs/`: planificación, seguimiento y evidencia. `data/`: base local excluida de Git.
 
 La distribución nueva inicia con usuarios y carta, sin los pedidos de las capturas. Para repetir la demostración, crea pedidos desde Nuevo pedido y avanza sus estados desde Cocina. Las capturas y el JSON conservan el resultado real de esta sesión.
+
+Para cargar los cuatro pedidos de las capturas, deja npm start abierto y ejecuta npm run demo en otra terminal. Solo actúa si todavía no existen pedidos. Usa exclusivamente las cuentas locales de demostración.
