@@ -1,0 +1,10 @@
+ID;Historia;Tarea;Responsable propuesto;Horas estimadas;Estado
+T01;HU01;Users y hash scrypt;Marco Antonio;2;Hecho
+T02;HU01;Login y sesión HttpOnly;Marco Antonio;2;Hecho
+T03;HU01;Permisos y cierre de sesión;Marco con revisión Raquel;1;Hecho
+T04;HU02;Dishes y semilla peruana;Raquel;1;Hecho
+T05;HU02;Carta categorías y alta;Raquel;2;Hecho
+T06;HU02;Disponibilidad y validaciones;Raquel con revisión Marco;2;Hecho
+T07;HU03;Orders detalle y transacción;Marco Antonio;2;Hecho
+T08;HU03;Mesas por color y formulario;Marco con revisión Raquel;2;Hecho
+T09;HU03;Pruebas persistencia y evidencia;Ambos;2;Hecho

@@ -13,7 +13,7 @@ test('flujo completo, permisos, integridad y validaciones',async()=>{
  assert.equal((await request('dishes','POST',{name:'Test',category:'Fondos',price_cents:1500},waiter)).status,403);
  assert.equal((await request('sql','GET',undefined,waiter)).status,403);
  assert.equal((await request('dishes','POST',{name:'Test',category:'Fondos',price_cents:-2})).status,400);
- const dishes=await request('dishes');assert.equal(dishes.data.length,8);
+ const dishes=await request('dishes');assert.equal(dishes.data.length,12);
  assert.equal((await request('orders','POST',{table_number:0,items:[{dish_id:1,quantity:1}]})).status,400);
  assert.equal((await request('orders','POST',{table_number:1,items:[{dish_id:1,quantity:1.5}]})).status,400);
  const o=await request('orders','POST',{table_number:3,items:[{dish_id:1,quantity:2},{dish_id:6,quantity:1}]},waiter);assert.equal(o.status,201);

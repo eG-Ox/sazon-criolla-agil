@@ -1,0 +1,6 @@
+ID;Historia;Prioridad;Puntos;Dependencias;Sprint;Estado
+HU01;Iniciar sesión por rol;1 Crítica;3;Ninguna;1;Hecho
+HU02;Gestionar carta peruana y disponibilidad;2 Alta;5;HU01;1;Hecho
+HU03;Elegir mesa y registrar pedido;3 Alta;5;HU01 y HU02;1;Hecho
+HU04;Actualizar preparación y entrega;4 Media;3;HU03;2 propuesto;Backlog validación ampliada
+HU05;Consultar resumen de operación;5 Media;2;HU03;2 propuesto;Backlog validación ampliada

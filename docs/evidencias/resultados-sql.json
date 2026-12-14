@@ -1,0 +1,208 @@
+{
+  "engine": "SQLite 3.53.4",
+  "executed_at": "2026-12-14T21:05:22.619Z",
+  "schema": "PRAGMA foreign_keys = ON;\nCREATE TABLE IF NOT EXISTS users(id INTEGER PRIMARY KEY, name TEXT NOT NULL, username TEXT NOT NULL UNIQUE, password_hash TEXT NOT NULL, salt TEXT NOT NULL, role TEXT NOT NULL CHECK(role IN ('admin','mesero')));\nCREATE TABLE IF NOT EXISTS dishes(id INTEGER PRIMARY KEY, name TEXT NOT NULL UNIQUE, category TEXT NOT NULL, price_cents INTEGER NOT NULL CHECK(price_cents>0), available INTEGER NOT NULL DEFAULT 1 CHECK(available IN (0,1)));\nCREATE TABLE IF NOT EXISTS orders(id INTEGER PRIMARY KEY, table_number INTEGER NOT NULL CHECK(table_number BETWEEN 1 AND 20), status TEXT NOT NULL DEFAULT 'Pendiente' CHECK(status IN ('Pendiente','En preparación','Listo','Entregado')), created_by INTEGER NOT NULL REFERENCES users(id), created_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ','now')));\nCREATE TABLE IF NOT EXISTS order_items(id INTEGER PRIMARY KEY, order_id INTEGER NOT NULL REFERENCES orders(id), dish_id INTEGER NOT NULL REFERENCES dishes(id), quantity INTEGER NOT NULL CHECK(quantity BETWEEN 1 AND 20), unit_price_cents INTEGER NOT NULL CHECK(unit_price_cents>0));\nCREATE TABLE IF NOT EXISTS order_events(id INTEGER PRIMARY KEY, order_id INTEGER NOT NULL REFERENCES orders(id), status TEXT NOT NULL, actor_id INTEGER NOT NULL REFERENCES users(id), created_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ','now')));\nCREATE INDEX IF NOT EXISTS idx_orders_status ON orders(status);\n",
+  "results": [
+    {
+      "title": "Carta",
+      "sql": "SELECT id, name, category, price_cents, available FROM dishes ORDER BY id",
+      "rows": [
+        {
+          "id": 1,
+          "name": "Lomo saltado",
+          "category": "Fondos",
+          "price_cents": 2800,
+          "available": 1
+        },
+        {
+          "id": 2,
+          "name": "Ají de gallina",
+          "category": "Fondos",
+          "price_cents": 2200,
+          "available": 1
+        },
+        {
+          "id": 3,
+          "name": "Arroz con pollo",
+          "category": "Fondos",
+          "price_cents": 2000,
+          "available": 1
+        },
+        {
+          "id": 4,
+          "name": "Ceviche clásico",
+          "category": "Entradas",
+          "price_cents": 2600,
+          "available": 1
+        },
+        {
+          "id": 5,
+          "name": "Papa a la huancaína",
+          "category": "Entradas",
+          "price_cents": 1200,
+          "available": 1
+        },
+        {
+          "id": 6,
+          "name": "Chicha morada",
+          "category": "Bebidas",
+          "price_cents": 800,
+          "available": 1
+        },
+        {
+          "id": 7,
+          "name": "Limonada",
+          "category": "Bebidas",
+          "price_cents": 700,
+          "available": 1
+        },
+        {
+          "id": 8,
+          "name": "Suspiro a la limeña",
+          "category": "Postres",
+          "price_cents": 1000,
+          "available": 1
+        },
+        {
+          "id": 9,
+          "name": "Anticuchos de corazón",
+          "category": "Fondos",
+          "price_cents": 2400,
+          "available": 1
+        },
+        {
+          "id": 10,
+          "name": "Papa rellena criolla",
+          "category": "Entradas",
+          "price_cents": 1000,
+          "available": 1
+        },
+        {
+          "id": 11,
+          "name": "Inca Kola personal",
+          "category": "Bebidas",
+          "price_cents": 600,
+          "available": 1
+        },
+        {
+          "id": 12,
+          "name": "Arroz zambito",
+          "category": "Postres",
+          "price_cents": 900,
+          "available": 1
+        }
+      ]
+    },
+    {
+      "title": "Pedidos y total",
+      "sql": "SELECT o.id, o.table_number, o.status, SUM(i.quantity * i.unit_price_cents) AS total_cents FROM orders o JOIN order_items i ON i.order_id = o.id GROUP BY o.id",
+      "rows": [
+        {
+          "id": 1,
+          "table_number": 3,
+          "status": "Entregado",
+          "total_cents": 6400
+        },
+        {
+          "id": 2,
+          "table_number": 5,
+          "status": "Listo",
+          "total_cents": 2900
+        },
+        {
+          "id": 3,
+          "table_number": 2,
+          "status": "En preparación",
+          "total_cents": 4000
+        },
+        {
+          "id": 4,
+          "table_number": 7,
+          "status": "Pendiente",
+          "total_cents": 4600
+        }
+      ]
+    },
+    {
+      "title": "Seguimiento",
+      "sql": "SELECT e.id, e.order_id, e.status, u.name AS actor, e.created_at FROM order_events e JOIN users u ON u.id = e.actor_id ORDER BY e.id",
+      "rows": [
+        {
+          "id": 1,
+          "order_id": 1,
+          "status": "Pendiente",
+          "actor": "Marco Antonio Miñano Huaranga",
+          "created_at": "2026-12-14T21:00:35.815Z"
+        },
+        {
+          "id": 2,
+          "order_id": 1,
+          "status": "En preparación",
+          "actor": "Marco Antonio Miñano Huaranga",
+          "created_at": "2026-12-14T21:00:35.827Z"
+        },
+        {
+          "id": 3,
+          "order_id": 1,
+          "status": "Listo",
+          "actor": "Marco Antonio Miñano Huaranga",
+          "created_at": "2026-12-14T21:00:35.842Z"
+        },
+        {
+          "id": 4,
+          "order_id": 1,
+          "status": "Entregado",
+          "actor": "Marco Antonio Miñano Huaranga",
+          "created_at": "2026-12-14T21:00:35.858Z"
+        },
+        {
+          "id": 5,
+          "order_id": 2,
+          "status": "Pendiente",
+          "actor": "Marco Antonio Miñano Huaranga",
+          "created_at": "2026-12-14T21:00:35.875Z"
+        },
+        {
+          "id": 6,
+          "order_id": 2,
+          "status": "En preparación",
+          "actor": "Marco Antonio Miñano Huaranga",
+          "created_at": "2026-12-14T21:00:35.884Z"
+        },
+        {
+          "id": 7,
+          "order_id": 2,
+          "status": "Listo",
+          "actor": "Marco Antonio Miñano Huaranga",
+          "created_at": "2026-12-14T21:00:35.891Z"
+        },
+        {
+          "id": 8,
+          "order_id": 3,
+          "status": "Pendiente",
+          "actor": "Marco Antonio Miñano Huaranga",
+          "created_at": "2026-12-14T21:00:35.906Z"
+        },
+        {
+          "id": 9,
+          "order_id": 3,
+          "status": "En preparación",
+          "actor": "Marco Antonio Miñano Huaranga",
+          "created_at": "2026-12-14T21:00:35.921Z"
+        },
+        {
+          "id": 10,
+          "order_id": 4,
+          "status": "Pendiente",
+          "actor": "Marco Antonio Miñano Huaranga",
+          "created_at": "2026-12-14T21:00:35.938Z"
+        }
+      ]
+    },
+    {
+      "title": "Integridad",
+      "sql": "PRAGMA foreign_key_check",
+      "rows": []
+    }
+  ]
+}

@@ -11,8 +11,10 @@ export const db=new DatabaseSync(dbPath);
 db.exec(readFileSync(path.join(root,'schema.sql'),'utf8'));
 if(!db.prepare('SELECT COUNT(*) n FROM users').get().n){
  for(const [name,username,role] of [['Marco Antonio Miñano Huaranga','marco','admin'],['Raquel','raquel','mesero']]){const salt=randomBytes(16).toString('hex');db.prepare('INSERT INTO users(name,username,password_hash,salt,role) VALUES(?,?,?,?,?)').run(name,username,scryptSync('Sazon2026!',salt,64).toString('hex'),salt,role);}
- for(const d of [['Lomo saltado','Fondos',2800],['Ají de gallina','Fondos',2200],['Arroz con pollo','Fondos',2000],['Ceviche clásico','Entradas',2600],['Papa a la huancaína','Entradas',1200],['Chicha morada','Bebidas',800],['Limonada','Bebidas',700],['Suspiro a la limeña','Postres',1000]])db.prepare('INSERT INTO dishes(name,category,price_cents) VALUES(?,?,?)').run(...d);
+ for(const d of [['Lomo saltado','Fondos',2800],['Ají de gallina','Fondos',2200],['Arroz con pollo','Fondos',2000],['Ceviche de pescado','Entradas',2600],['Papa a la huancaína','Entradas',1200],['Chicha morada de la casa','Bebidas',800],['Limonada de hierbabuena','Bebidas',700],['Suspiro a la limeña','Postres',1000]])db.prepare('INSERT INTO dishes(name,category,price_cents) VALUES(?,?,?)').run(...d);
 }
+// Semilla adicional idempotente: respeta los platos ya registrados.
+for(const d of [['Anticuchos de corazón','Fondos',2400],['Papa rellena criolla','Entradas',1000],['Inca Kola personal','Bebidas',600],['Arroz zambito','Postres',900]])db.prepare('INSERT OR IGNORE INTO dishes(name,category,price_cents) VALUES(?,?,?)').run(...d);
 const sessions=new Map(),attempts=new Map();
 const safeUser=u=>({id:u.id,name:u.name,username:u.username,role:u.role});
 const fail=(status,message)=>{throw Object.assign(new Error(message),{status})};
@@ -64,4 +66,5 @@ export const server=http.createServer(async(req,res)=>{
  send(404,{error:'Ruta no encontrada'});
  }catch(e){send(e.status|| (String(e.message).includes('UNIQUE')?409:500),{error:e.status?e.message:String(e.message).includes('UNIQUE')?'Ya existe un plato con ese nombre':'Error interno del servidor'});}
 });
-if(process.env.NODE_ENV!=='test')server.listen(Number(process.env.PORT||3000),'127.0.0.1',()=>console.log('Sazón Criolla: http://localhost:'+(process.env.PORT||3000)));
+if(process.env.NODE_ENV!=='test')server.listen(Number(process.env.PORT||4317),'127.0.0.1',()=>console.log('Sazón Criolla: http://localhost:'+(process.env.PORT||4317)));
+
